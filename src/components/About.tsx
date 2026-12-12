@@ -11,7 +11,7 @@ export function About() {
       <div className="container">
         <header className="section-head">
           <Reveal>
-            <p className="eyebrow">04 · About</p>
+            <p className="eyebrow">05 · About</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="about-title">

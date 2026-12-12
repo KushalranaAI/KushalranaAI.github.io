@@ -29,6 +29,7 @@ const stroked: Record<string, string> = {
   chevron: "m9 6 6 6-6 6",
   "chevron-left": "m15 6-6 6 6 6",
   check: "m5 12.5 4.5 4.5L19 7.5",
+  play: "M8 5.5v13l11-6.5-11-6.5Z",
 };
 
 export type IconName = keyof typeof filled | keyof typeof stroked;
