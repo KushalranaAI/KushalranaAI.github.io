@@ -252,7 +252,7 @@ export function Projects() {
           <PlatformMap onOpen={open} />
         </Reveal>
 
-        <Builds />
+        {builds.length > 0 && <Builds />}
       </div>
 
       <AnimatePresence>{study && <CaseModal key="modal" list={projectCases} study={study} onClose={close} onSelect={open} />}</AnimatePresence>

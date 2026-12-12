@@ -133,34 +133,6 @@ export interface Build {
 /**
  * Every personal project outside the flagship platform: new side builds and older ones alike.
  * To add one, append an object here. Filters and counts pick it up, and areas with no projects stay hidden.
- * Active and planned work first, shipped work after.
+ * Active and planned work first, shipped work after. While the list is empty the whole "Other builds" block is hidden.
  */
-export const builds: Build[] = [
-  {
-    id: "kidney",
-    name: "Kidney disease classification",
-    blurb: "A VGG16 transfer-learning CT-scan classifier with a modular pipeline, MLflow experiment tracking and DVC stages.",
-    area: "ml",
-    status: "shipped",
-    stack: ["TensorFlow", "MLflow", "DVC", "Docker"],
-    repo: "https://github.com/KushalranaAI/Kidney-Disease-Classification",
-  },
-  {
-    id: "chicken",
-    name: "Chicken disease classification",
-    blurb: "A CNN that tells coccidiosis from healthy samples, with versioned data, a Dockerised app and a CI image build.",
-    area: "ml",
-    status: "shipped",
-    stack: ["TensorFlow", "DVC", "Docker", "CI/CD"],
-    repo: "https://github.com/KushalranaAI/Chicken-Disease-Classification",
-  },
-  {
-    id: "summarise",
-    name: "Text summarisation",
-    blurb: "Fine-tunes a Pegasus transformer for dialogue summarisation, as a staged training pipeline with a serving app.",
-    area: "ml",
-    status: "shipped",
-    stack: ["Hugging Face", "Transformers", "NLP"],
-    repo: "https://github.com/KushalranaAI/Text-summarization-project",
-  },
-];
+export const builds: Build[] = [];
