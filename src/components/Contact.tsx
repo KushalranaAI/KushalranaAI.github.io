@@ -48,6 +48,11 @@ export function Contact() {
             </a>
           </Magnetic>
           <Magnetic>
+            <a className="btn btn-lg" href="https://www.toptal.com/developers/resume/kushal-rana1" target="_blank" rel="noopener">
+              <Icon name="external" /> Hire me on Toptal
+            </a>
+          </Magnetic>
+          <Magnetic>
             <button className="btn btn-lg" type="button" onClick={copy}>
               <Icon name={copied ? "check" : "copy"} /> <span aria-live="polite">{copied ? "Copied!" : "Copy email"}</span>
             </button>

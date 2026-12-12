@@ -8,19 +8,42 @@ export interface Role {
   points: string[];
   /** Case studies (cases.ts ids) shipped in this role, as the points above describe them. */
   shipped?: string[];
+  /** Runs alongside the full-time roles, so it sits under the career track instead of on it. */
+  partTime?: boolean;
+  link?: { label: string; href: string };
 }
 
 export const roles: Role[] = [
   {
+    id: "hudson",
+    company: "Hudson Data",
+    title: "AI Engineer",
+    date: "Dec 2026 – Present",
+    place: "Gurugram (remote)",
+    summary: "Full-time AI engineering, with a focus on knowledge engineering.",
+    points: [],
+  },
+  {
+    id: "toptal",
+    company: "Toptal",
+    title: "AI/ML Engineer",
+    date: "Nov 2026 – Present",
+    place: "Worldwide (remote)",
+    summary: "Accepted into Toptal's top 3% network of freelance talent. Available for remote AI/ML and GenAI projects.",
+    points: [],
+    partTime: true,
+    link: { label: "Toptal profile", href: "https://www.toptal.com/developers/resume/kushal-rana1" },
+  },
+  {
     id: "sde2",
     company: "Aviara Labs",
     title: "Software Development Engineer II",
-    date: "Apr 2026 – Present",
+    date: "Apr 2026 – Dec 2026",
     place: "Noida",
     summary:
-      "Own the AI architecture across the company's platforms: revenue ML, the COVA agent layer and Aviara Eye.",
+      "Owned the AI architecture across the company's platforms: revenue ML, the COVA agent layer and Aviara Eye.",
     points: [
-      "Solo-built and run a multi-tenant hotel revenue platform, from requirements and client management to deployment. It is live in 80+ hotels; the client reports RevPAR up 12% and occupancy up 9% year on year.",
+      "Solo-built and ran a multi-tenant hotel revenue platform, from requirements and client management to deployment. It is live in 80+ hotels; the client reports RevPAR up 12% and occupancy up 9% year on year.",
       "Architected production RAG and multi-agent workflows with tenant isolation and permission-aware retrieval.",
       "Established LLM tracing and prompt management across all generative AI apps.",
     ],

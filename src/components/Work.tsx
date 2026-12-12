@@ -9,7 +9,8 @@ import { Reveal } from "./Reveal";
 
 const caseIds = cases.map((c) => c.id);
 /** Oldest first, so the track reads left to right. */
-const track = [...roles].reverse();
+const track = roles.filter((r) => !r.partTime).reverse();
+const alongside = roles.filter((r) => r.partTime);
 
 /**
  * Experience and work in one place: a career track with the systems shipped in each role hanging under it,
@@ -69,6 +70,20 @@ export function Work() {
             );
           })}
         </ol>
+        {alongside.map((r) => (
+          <Reveal key={r.id} className="track-side">
+            <span className="track-date">Alongside · part-time · {r.date}</span>
+            <b>
+              {r.title}, {r.company}
+            </b>
+            <p>{r.summary}</p>
+            {r.link && (
+              <a className="btn" href={r.link.href} target="_blank" rel="noopener">
+                {r.link.label} <Icon name="arrow-up-right" />
+              </a>
+            )}
+          </Reveal>
+        ))}
 
         <h3 className="subhead">Systems</h3>
         <ol className="case-list" aria-label="Case studies">
