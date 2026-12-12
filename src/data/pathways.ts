@@ -22,6 +22,19 @@ export interface Pathway {
  */
 export const pathways: Pathway[] = [
   {
+    id: "data-engineering",
+    title: "Data Engineering Lab",
+    blurb:
+      "Wire an app database, CDC, Kafka, Flink, Spark, a lake and a warehouse on a canvas, push millions of rows a day through them, and see the freshness, the bill on three clouds and what breaks. Click any component for its best use, alternatives and trade-offs, then take a challenge with a budget.",
+    stats: ["15 lessons", "13 components", "12 SQL exercises"],
+    stack: ["React", "TypeScript", "Kafka · Flink · Spark"],
+    tags: ["systems"],
+    image: "/assets/img/projects/data-engineering-lab.webp",
+    alt: "Data Engineering Lab sandbox showing a live order-tracking pipeline from the app database through CDC, Kafka and Flink to Redis, with its freshness, cost and a trade-off review",
+    live: "https://kushalranaai.github.io/data-engineering-lab/",
+    repo: "https://github.com/KushalranaAI/data-engineering-lab",
+  },
+  {
     id: "backend",
     title: "Backend from First Principles",
     blurb:
