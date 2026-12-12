@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from "motion/react";
-import { pathways, type Pathway } from "../data/pathways";
+import { useEffect, useRef, useState } from "react";
+import { pathways, route } from "../data/pathways";
 import { socials } from "../data/profile";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
@@ -24,52 +24,56 @@ function RagVisual() {
   );
 }
 
-function PathwayCard({ p, index }: { p: Pathway; index: number }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.article
-      className="lab-card"
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3), ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="lab-media">
-        {p.image ? <img src={p.image} width={1200} height={750} loading="lazy" alt={p.alt ?? ""} /> : <RagVisual />}
-        <span className="lab-index" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
-      <div className="lab-body">
-        <h3>{p.title}</h3>
-        <p>{p.blurb}</p>
-        <ul className="lab-stats">
-          {p.stats.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        <div className="project-links">
-          {p.live && (
-            <a className="project-link" href={p.live} target="_blank" rel="noopener">
-              <Icon name="external" /> Start learning
-            </a>
-          )}
-          <a className="project-link" href={p.repo} target="_blank" rel="noopener">
-            <Icon name="github" /> Repository
-          </a>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
+/** Adds up every stat whose unit matches, e.g. "28 lessons" and "272 topics" for /lessons|topics/. */
+const total = (unit: RegExp) =>
+  pathways.flatMap((p) => p.stats).reduce((sum, s) => {
+    const m = s.match(/^(\d+) (.+)$/);
+    return m && unit.test(m[2]!) ? sum + Number(m[1]) : sum;
+  }, 0);
 
+const totals = [
+  { value: pathways.length, label: "pathways, free and open source" },
+  { value: total(/^(lessons|topics)$/), label: "lessons and topics" },
+  { value: total(/^(simulations|animations|visualisers)$/), label: "simulations and animations" },
+  { value: total(/projects$/), label: "projects to build" },
+];
+
+/** Stops grouped by phase, in route order. */
+const phases = route.reduce<{ name: string; stops: typeof route }[]>((acc, s) => {
+  const last = acc[acc.length - 1];
+  if (last?.name === s.phase) last.stops.push(s);
+  else acc.push({ name: s.phase, stops: [s] });
+  return acc;
+}, []);
+
+/** The pathways as one route from foundations to AI engineering: pick a stop, see that course large. */
 export function Pathways() {
+  // Opens on the newest pathway (first in pathways.ts), wherever it sits on the route.
+  const [sel, setSel] = useState(pathways[0]!.id);
+  const at = Math.max(0, route.findIndex((s) => s.id === sel));
+  const stop = route[at]!;
+  const p = pathways.find((x) => x.id === stop.id) ?? pathways[0]!;
+  const step = (d: number) => setSel(route[(at + d + route.length) % route.length]!.id);
+
+  // On a narrow screen the route scrolls sideways: keep the chosen stop in view, but never move the page on load.
+  const strip = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    if (!moved.current) {
+      moved.current = true;
+      return;
+    }
+    const el = strip.current;
+    const btn = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (el && btn) el.scrollTo({ left: btn.offsetLeft - el.offsetLeft - el.clientWidth / 2 + btn.clientWidth / 2, behavior: "smooth" });
+  }, [sel]);
+
   return (
     <section className="section" id="learning" aria-labelledby="learning-title">
       <div className="container">
         <header className="section-head">
           <Reveal>
-            <p className="eyebrow">03 · Learning</p>
+            <p className="eyebrow">04 · Learning</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="learning-title">
@@ -79,18 +83,81 @@ export function Pathways() {
           <Reveal delay={0.1}>
             <p className="section-lead">
               When I learn a field, I publish the route as an open-source course with runnable projects and simulators, so anyone
-              can follow it.
+              can follow it. Together they make one path from first program to AI engineer.
             </p>
           </Reveal>
         </header>
 
-        <div className="path-grid">
-          {pathways.map((p, i) => (
-            <PathwayCard key={p.id} p={p} index={i} />
-          ))}
-        </div>
-        <p className="lab-foot">
-          {pathways.length} pathways, all free on{" "}
+        <Reveal>
+          <ul className="path-totals">
+            {totals.map((t) => (
+              <li key={t.label}>
+                <b>{t.value}</b>
+                <span>{t.label}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.05}>
+          <div className="route" ref={strip} role="group" aria-label="Pathways, in the order to take them">
+            {phases.map((ph) => (
+              <div key={ph.name} className="route-phase" style={{ ["--n" as string]: ph.stops.length }}>
+                <p>{ph.name}</p>
+                <ol>
+                  {ph.stops.map((s) => (
+                    <li key={s.id}>
+                      <button type="button" className="route-stop" aria-pressed={s.id === stop.id} onClick={() => setSel(s.id)}>
+                        <small>{String(route.indexOf(s) + 1).padStart(2, "0")}</small>
+                        {s.stop}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <article key={p.id} className="path-lead" aria-live="polite">
+          <div className="path-media">{p.image ? <img src={p.image} width={1200} height={750} loading="lazy" alt={p.alt ?? ""} /> : <RagVisual />}</div>
+          <div className="path-body">
+            <p className="cell-label">
+              Stop {at + 1} of {route.length} · {stop.phase}
+            </p>
+            <h3>{p.title}</h3>
+            <p>{p.blurb}</p>
+            <ul className="lab-stats">
+              {p.stats.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <div className="project-links">
+              {p.live && (
+                <a className="project-link" href={p.live} target="_blank" rel="noopener">
+                  <Icon name="external" /> Start learning
+                </a>
+              )}
+              <a className="project-link" href={p.repo} target="_blank" rel="noopener">
+                <Icon name="github" /> Repository
+              </a>
+            </div>
+            <div className="path-nav">
+              <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Previous pathway">
+                <Icon name="chevron-left" />
+              </button>
+              <span>
+                {at + 1} / {route.length}
+              </span>
+              <button type="button" className="icon-btn" onClick={() => step(1)} aria-label="Next pathway">
+                <Icon name="chevron" />
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <p className="path-foot">
+          All {pathways.length} are free on{" "}
           <a href={socials[0]!.href} target="_blank" rel="noopener">
             GitHub
           </a>

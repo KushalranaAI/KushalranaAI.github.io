@@ -1,10 +1,14 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { profile, proof, socials } from "../data/profile";
+import { openTo, profile, proof, socials } from "../data/profile";
+import { coreStack } from "../data/skills";
 import { useScroll } from "../hooks/useScroll";
 import { Icon } from "./Icon";
 import { Magnetic } from "./Magnetic";
 
-/** No entrance animation on purpose: this is the first thing painted, straight from the prerendered HTML. */
+/**
+ * The whole pitch on one screen, as tiles: who, three results (each opens its case study), what I am open to and
+ * the stack I use most. No entrance animation on purpose: this is the first thing painted, from the prerendered HTML.
+ */
 export function Hero() {
   const { scrollTo } = useScroll();
   const reduce = useReducedMotion();
@@ -17,8 +21,8 @@ export function Hero() {
 
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
-      <div className="hero-inner">
-        <div className="hero-copy">
+      <div className="bento">
+        <div className="tile tile-id">
           <p className="status">
             <span className="pulse" aria-hidden="true" />
             {profile.title} at {profile.company} · {profile.location}
@@ -33,18 +37,16 @@ export function Hero() {
             <em>{profile.headline}</em>
           </p>
 
-          <p className="lead">
-            {profile.intro}
-          </p>
+          <p className="lead">{profile.intro}</p>
 
-          <ul className="proof" aria-label="Highlights">
-            {proof.map((p) => (
-              <li key={p.label}>
-                <b>{p.value}</b>
-                <span>{p.label}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="open-to">
+            <span className="cell-label">Open to</span>
+            <ul className="open-list">
+              {openTo.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </div>
 
           <div className="hero-actions">
             <div className="cta-row">
@@ -78,7 +80,7 @@ export function Hero() {
         </div>
 
         <div
-          className="hero-visual"
+          className="tile tile-photo"
           onPointerMove={(e) => {
             if (e.pointerType !== "mouse" || reduce) return;
             const r = e.currentTarget.getBoundingClientRect();
@@ -93,6 +95,22 @@ export function Hero() {
           <motion.div className="portrait" style={{ rotateX: rx, rotateY: ry }}>
             <img src={profile.photo} width={720} height={900} alt={`Portrait of ${profile.name}`} fetchPriority="high" />
           </motion.div>
+        </div>
+
+        {proof.map((p) => (
+          <a key={p.label} className="tile tile-proof" href={`#case-${p.caseId}`}>
+            <b>{p.value}</b>
+            <span>{p.label}</span>
+            <i aria-hidden="true">
+              <Icon name="arrow-up-right" />
+            </i>
+          </a>
+        ))}
+
+        <div className="tile tile-stack">
+          <p className="cell-label">Most used</p>
+          <p className="core-stack">{coreStack.join(" · ")}</p>
+          <span>across the case studies below</span>
         </div>
       </div>
     </section>

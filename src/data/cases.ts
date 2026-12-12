@@ -31,6 +31,8 @@ export interface CaseStudy {
   id: string;
   num: string;
   title: string;
+  /** A two- or three-word name for tight spaces. Defaults to the part of the title before the colon. */
+  short?: string;
   /** Short line shown on the card. */
   hook: string;
   tags: string[];
@@ -59,6 +61,7 @@ export const cases: CaseStudy[] = [
   {
     id: "rms",
     num: "01",
+    short: "Revenue platform",
     title: "AI-powered Revenue Management System",
     hook: "Hotels priced rooms by hand. I built, alone, the ML platform that does it for them across 80+ hotels.",
     tags: ["Machine learning", "SaaS", "Solo build", "2025–26"],
@@ -399,3 +402,5 @@ export const cases: CaseStudy[] = [
     },
   },
 ];
+
+export const caseName = (c: Pick<CaseStudy, "title" | "short">): string => c.short ?? c.title.split(":")[0]!;

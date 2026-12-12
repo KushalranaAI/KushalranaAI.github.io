@@ -138,3 +138,19 @@ export const pathways: Pathway[] = [
     repo: "https://github.com/KushalranaAI/OOP-All-In-One",
   },
 ];
+
+/**
+ * The order to take the pathways in, as stops on one route from foundations to AI engineering.
+ * `id` matches a pathway above. A new pathway needs a stop here to appear on the map.
+ */
+export const route: { id: string; stop: string; phase: string }[] = [
+  { id: "python", stop: "Python", phase: "Foundations" },
+  { id: "oop", stop: "OOP", phase: "Foundations" },
+  { id: "backend", stop: "Backend", phase: "Systems" },
+  { id: "system-learn", stop: "System design", phase: "Systems" },
+  { id: "data-engineering", stop: "Data engineering", phase: "Systems" },
+  { id: "ml", stop: "Machine learning", phase: "AI" },
+  { id: "llm", stop: "LLMs", phase: "AI" },
+  { id: "rag", stop: "RAG", phase: "AI" },
+  { id: "ai-path", stop: "AI engineering", phase: "AI" },
+];

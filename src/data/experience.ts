@@ -6,6 +6,8 @@ export interface Role {
   place: string;
   summary: string;
   points: string[];
+  /** Case studies (cases.ts ids) shipped in this role, as the points above describe them. */
+  shipped?: string[];
 }
 
 export const roles: Role[] = [
@@ -22,6 +24,7 @@ export const roles: Role[] = [
       "Architected production RAG and multi-agent workflows with tenant isolation and permission-aware retrieval.",
       "Established LLM tracing and prompt management across all generative AI apps.",
     ],
+    shipped: ["rms", "cova", "eye"],
   },
   {
     id: "sde1",
@@ -36,6 +39,7 @@ export const roles: Role[] = [
       "Built backend services, data pipelines, database schemas and APIs used across production platforms.",
       "Made development reproducible with Docker, Git, Azure, MLflow, DVC and CI/CD.",
     ],
+    shipped: ["ntpc"],
   },
   {
     id: "rapid",

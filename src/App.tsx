@@ -1,5 +1,6 @@
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
+import { Decisions } from "./components/Decisions";
 import { Hero } from "./components/Hero";
 import { Nav } from "./components/Nav";
 import { Pathways } from "./components/Pathways";
@@ -19,6 +20,7 @@ export default function App() {
         <Hero />
         <Work />
         <Projects />
+        <Decisions />
         <Pathways />
         <Sharing />
         <About />

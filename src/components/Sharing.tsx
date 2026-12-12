@@ -11,7 +11,7 @@ export function Sharing() {
       <div className="container">
         <header className="section-head">
           <Reveal>
-            <p className="eyebrow">04 · Writing &amp; video</p>
+            <p className="eyebrow">05 · Writing &amp; video</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="writing-title">

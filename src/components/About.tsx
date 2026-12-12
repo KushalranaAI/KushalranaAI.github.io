@@ -1,9 +1,9 @@
 import { certs, education } from "../data/profile";
-import { skillGroups } from "../data/skills";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
+import { Stack } from "./Stack";
 
-/** Who I am, what I work with, and the paper trail, in one section. */
+/** Who I am, the paper trail, and the stack drawn by layer, in one section. */
 export function About() {
   const degree = education[0]!;
   return (
@@ -11,7 +11,7 @@ export function About() {
       <div className="container">
         <header className="section-head">
           <Reveal>
-            <p className="eyebrow">05 · About</p>
+            <p className="eyebrow">06 · About</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="about-title">
@@ -70,23 +70,7 @@ export function About() {
         </div>
 
         <Reveal delay={0.05}>
-          <h3 className="subhead" id="skills">
-            Toolkit
-          </h3>
-          <dl className="toolkit">
-            {skillGroups.map((g) => (
-              <div key={g.id}>
-                <dt>{g.title}</dt>
-                <dd>
-                  <ul>
-                    {g.items.map((it) => (
-                      <li key={it}>{it}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Stack />
         </Reveal>
       </div>
     </section>

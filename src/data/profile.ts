@@ -32,14 +32,19 @@ export const socials: Social[] = [
 export interface Proof {
   value: string;
   label: string;
+  /** The case study (cases.ts id) this number comes from; the hero tile opens it. */
+  caseId: string;
 }
 
 /** Three numbers in the hero. Each one comes from a case study in cases.ts. */
 export const proof: Proof[] = [
-  { value: "80+", label: "hotels on the ML pricing platform I built solo" },
-  { value: "8,000+", label: "questions a day through NTPC's agentic RAG" },
-  { value: "10×+", label: "cut in cost per turn on the COVA agent platform" },
+  { value: "80+", label: "hotels on the ML pricing platform I built solo", caseId: "rms" },
+  { value: "8,000+", label: "questions a day through NTPC's agentic RAG", caseId: "ntpc" },
+  { value: "10×+", label: "cut in cost per turn on the COVA agent platform", caseId: "cova" },
 ];
+
+/** The roles I am looking for. Shown in the hero and repeated in the contact line. */
+export const openTo = ["AI engineering", "Backend engineering", "System architecture"];
 
 export const certs = [
   {
