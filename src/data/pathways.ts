@@ -26,7 +26,7 @@ export const pathways: Pathway[] = [
     title: "Data Engineering Lab",
     blurb:
       "Wire an app database, CDC, Kafka, Flink, Spark, a lake and a warehouse on a canvas, push millions of rows a day through them, and see the freshness, the bill on three clouds and what breaks. Click any component for its best use, alternatives and trade-offs, then take a challenge with a budget.",
-    stats: ["13 components", "15 scenarios", "34 tools explained"],
+    stats: ["15 lessons", "13 components", "12 SQL exercises"],
     stack: ["React", "TypeScript", "Kafka · Flink · Spark"],
     tags: ["systems"],
     image: "/assets/img/projects/data-engineering-lab.webp",
