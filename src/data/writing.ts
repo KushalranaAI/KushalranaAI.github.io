@@ -2,6 +2,19 @@
  * Recent posts, copied by hand from the Medium feed (https://kushalrana448.medium.com/feed).
  * Newest first. Keep titles exactly as published; add a new post at the top and drop the oldest.
  */
+/**
+ * Featured videos, picked by hand from the channel feed. Titles exactly as published. To add one: put its id here
+ * and save its thumbnail (https://i.ytimg.com/vi/<id>/maxresdefault.jpg, resized to 640x360) as
+ * public/assets/img/videos/<id>.webp. Three fit one row.
+ */
+export const youtubeUrl = "https://www.youtube.com/@naaku-o2x";
+
+export const videos: { id: string; title: string; date: string; topic: string }[] = [
+  { id: "ma3lw89GbPw", title: "How to Become an AI Engineer in 2026 (7 Steps)", date: "Oct 2026", topic: "AI engineering" },
+  { id: "5DyGcqcN0Sc", title: "Before You Start System Design: Learn These 35 Term", date: "Oct 2026", topic: "System design" },
+  { id: "NoQJ7pra8QY", title: "Will AI Replace Software Engineers? My Honest Take", date: "Oct 2026", topic: "Career" },
+];
+
 export const mediumUrl = "https://kushalrana448.medium.com/";
 
 export const posts: { title: string; href: string; date: string; topic: string }[] = [

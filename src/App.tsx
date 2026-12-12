@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { Nav } from "./components/Nav";
 import { Pathways } from "./components/Pathways";
 import { Projects } from "./components/Projects";
+import { Sharing } from "./components/Sharing";
 import { Work } from "./components/Work";
 import { profile } from "./data/profile";
 
@@ -19,6 +20,7 @@ export default function App() {
         <Work />
         <Projects />
         <Pathways />
+        <Sharing />
         <About />
         <Contact />
       </main>

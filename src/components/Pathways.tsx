@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { pathways, type Pathway } from "../data/pathways";
 import { socials } from "../data/profile";
-import { mediumUrl, posts } from "../data/writing";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 
@@ -79,8 +78,8 @@ export function Pathways() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="section-lead">
-              When I learn a field, I publish the route as an open-source course with runnable projects and simulators, and I write up
-              what I learn, so anyone can follow it.
+              When I learn a field, I publish the route as an open-source course with runnable projects and simulators, so anyone
+              can follow it.
             </p>
           </Reveal>
         </header>
@@ -97,25 +96,6 @@ export function Pathways() {
           </a>
           .
         </p>
-
-        <div className="flagship-head writing-head">
-          <h3 className="subhead">Writing</h3>
-          <a className="project-link" href={mediumUrl} target="_blank" rel="noopener">
-            <Icon name="external" /> All posts on Medium
-          </a>
-        </div>
-        <ul className="post-list">
-          {posts.map((post) => (
-            <li key={post.href}>
-              <a href={post.href} target="_blank" rel="noopener">
-                <span className="post-date">{post.date}</span>
-                <span className="post-title">{post.title}</span>
-                <span className="post-topic">{post.topic}</span>
-                <Icon name="arrow-up-right" />
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

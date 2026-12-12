@@ -2,7 +2,7 @@ export const profile = {
   name: "Kushal Rana",
   first: "Kushal",
   last: "Rana",
-  role: "Software Engineer · AI & Backend",
+  role: "Software Engineer · AI, Backend & System Architecture",
   company: "Aviara Labs",
   title: "SDE II",
   location: "Noida, India",
@@ -93,6 +93,7 @@ export const nav = [
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
   { id: "learning", label: "Learning" },
+  { id: "writing", label: "Writing" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;
